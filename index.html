@@ -1,0 +1,162 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Super motivación</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ffe2c6;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #ff6a6a;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #ff9900;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #ffd8c9;
+      border: 3px solid #000000;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅16 de marzo 2026 </h3>
+    <h4>Soy motivación👑 </h4>
+<p>
+Aunque el camino se vuelva difícil, aunque sientas que avanzas más lento de lo que quisieras, 
+nunca olvides que cada pequeño paso que das hoy te está acercando a la vida que sueñas; 
+porque las personas que logran cosas grandes no son las que nunca fallan, 
+sino las que se levantan una y otra vez con más determinación, aprendiendo de cada error, 
+confiando en su propio proceso y recordando que incluso en los días más oscuros se está construyendo la fuerza, 
+la disciplina y la visión que un día harán que todo el esfuerzo tenga sentido.
+<p>
+  </div>
+</div>
+
+<audio id="musica" src="music/TikVid.io_7580629238001323282.mp3" loop></audio>
+
+<script>
+   const correctPassword = '2011';
+  let input = '';
+  const musica = document.getElementById("musica");
+
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+
+    if (input.length === 4) {
+      if (input === correctPassword) {
+
+        // 🔓 Cambiar pantalla
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+
+        // 🎵 Reproducir música
+        musica.volume = 0.7;
+        musica.play().catch(()=>{});
+
+        // 💕 Activar lluvia
+        startEmojiRain();
+
+      } else {
+        alert('Contraseña incorrecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+
+  function startEmojiRain() {
+    const emojis = ["😎","❤️‍🔥","🍷","💪🏼","🔥","🥀","👑","✨"];
+    
+    setInterval(() => {
+      const emoji = document.createElement("div");
+      emoji.classList.add("emoji");
+      emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.fontSize = (20 + Math.random() * 30) + "px";
+      emoji.style.animationDuration = (3 + Math.random() * 3) + "s";
+      
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 6000);
+
+    }, 300);
+  }
+</script>
+</body>
+</html>
